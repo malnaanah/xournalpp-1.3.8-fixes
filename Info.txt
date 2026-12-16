@@ -6,7 +6,7 @@ Base version
 
 - Upstream release: Xournal++ 1.3.8 (tag v1.3.8, commit 938bdb8, "Release 1.3.8")
 - Source: https://github.com/xournalpp/xournalpp
-- Pristine tree: sources/xournalpp-1.3.8 (never modified; builds use a copy)
+- Pristine tree: xournalpp-1.3.8 (never modified; builds use a copy)
 - Distribution used for building: Ubuntu 22.04 (jammy), amd64
 
 Each fix is a separate patch in patches/ and applies cleanly on top of the

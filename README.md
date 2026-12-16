@@ -2,7 +2,7 @@
 
 This repository contains Xournal++ 1.3.8 (upstream tag `v1.3.8`, commit
 `938bdb8`) together with a small set of local fixes. The pristine upstream
-source is kept in [`sources/xournalpp-1.3.8`](sources/xournalpp-1.3.8); the fixes are kept
+source is kept in [`xournalpp-1.3.8`](xournalpp-1.3.8); the fixes are kept
 as separate patches in [`patches`](patches).
 
 ## Fixes
@@ -42,7 +42,7 @@ chmod +x xournalpp-1.3.8-with-fixes-x86_64.AppImage
 ## Building from source
 
 The patches are applied on top of a fresh copy of the pristine source; the
-source tree in `sources/` is never modified.
+source tree in `xournalpp-1.3.8/` is never modified.
 
 ```
 sudo apt install build-essential cmake debhelper help2man git \
@@ -53,7 +53,7 @@ bash build-deb.sh
 bash build-appimage.sh
 ```
 
-`build-deb.sh` creates `build/src` from `sources/xournalpp-1.3.8`, applies every
+`build-deb.sh` creates `build/src` from `xournalpp-1.3.8`, applies every
 patch in lexical order and builds the Debian package into `packages/`.
 `build-appimage.sh` then packages the installed files as an AppImage.
 
@@ -62,8 +62,8 @@ The build was performed on Ubuntu 22.04 (jammy), amd64.
 ## Upstream
 
 Xournal++ is distributed under the GNU GPL v2 or later. See
-[`sources/xournalpp-1.3.8/LICENSE`](sources/xournalpp-1.3.8/LICENSE) and
-[`sources/xournalpp-1.3.8/AUTHORS`](sources/xournalpp-1.3.8/AUTHORS).
+[`xournalpp-1.3.8/LICENSE`](xournalpp-1.3.8/LICENSE) and
+[`xournalpp-1.3.8/AUTHORS`](xournalpp-1.3.8/AUTHORS).
 
 - Project: https://github.com/xournalpp/xournalpp
 - Website: https://xournalpp.github.io

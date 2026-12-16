@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build the Debian package from a pristine v1.3.8 tree plus the local patches.
 # Requirements (Ubuntu 22.04): debhelper, cmake, help2man, git and the
-# Build-Depends listed in sources/xournalpp-1.3.8/debian/control.
+# Build-Depends listed in xournalpp-1.3.8/debian/control.
 set -e
 
 ROOT=$(cd "$(dirname "$0")" && pwd)
@@ -12,7 +12,7 @@ PATCH_DIR="$ROOT/patches"
 
 rm -rf "$SRC"
 mkdir -p "$SRC" "$ROOT/packages"
-tar -C "$ROOT/sources/xournalpp-1.3.8" --exclude=.git -cf - . | tar -C "$SRC" -xf -
+tar -C "$ROOT/xournalpp-1.3.8" --exclude=.git -cf - . | tar -C "$SRC" -xf -
 
 for p in "$PATCH_DIR"/*.patch; do
     echo "Applying $(basename "$p")"
