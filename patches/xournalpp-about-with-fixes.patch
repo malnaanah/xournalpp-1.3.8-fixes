@@ -1,0 +1,13 @@
+diff --git a/src/core/gui/dialog/AboutDialog.cpp b/src/core/gui/dialog/AboutDialog.cpp
+index 4c3fd1f..2f5e43e 100644
+--- a/src/core/gui/dialog/AboutDialog.cpp
++++ b/src/core/gui/dialog/AboutDialog.cpp
+@@ -39,7 +39,7 @@ static GtkWindow* constructWindow(GladeSearchpath* gladeSearchPath) {
+     auto infoGrid = GTK_GRID(builder.get("versionInfoGrid"));
+ 
+     insertPropertyKey(infoGrid, _("Version"), 0);
+-    insertPropertyValue(infoGrid, PROJECT_VERSION, 0);
++    insertPropertyValue(infoGrid, std::string(PROJECT_VERSION) + " (with fixes)", 0);
+ 
+     insertPropertyKey(infoGrid, _("Built on"), 1);
+     insertPropertyValue(infoGrid, __DATE__ ", " __TIME__, 1);

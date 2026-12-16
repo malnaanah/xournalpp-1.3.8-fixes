@@ -1,0 +1,83 @@
+diff --git a/src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp b/src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp
+index 82943a7..7ceea1b 100644
+--- a/src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp
++++ b/src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp
+@@ -1,7 +1,8 @@
+ #include "PageTypeSelectionPopover.h"
+ 
+-#include <memory>  // for unique_ptr
+-#include <string>  // for string
++#include <algorithm>  // for max
++#include <memory>     // for unique_ptr
++#include <string>     // for string
+ 
+ #include <glib.h>
+ #include <gtk/gtkactionable.h>
+@@ -146,6 +147,32 @@ GtkWidget* createSeparator() {
+     return separator;
+ }
+ 
++/**
++ * @brief Maximum height available for the popover content so that the whole popover, including its
++ *      padding and tail as well as the toolbar it is attached to, fits on the screen.
++ *      Returns -1 if no monitor could be found.
++ */
++gint getMaxPopoverContentHeight(GtkPopover* popover) {
++    GtkWidget* relativeTo = gtk_popover_get_relative_to(popover);
++    GdkWindow* gdkWindow = relativeTo ? gtk_widget_get_window(relativeTo) : nullptr;
++    GdkDisplay* display = gdkWindow ? gdk_window_get_display(gdkWindow) : gdk_display_get_default();
++
++    GdkMonitor* monitor = nullptr;
++    if (display) {
++        monitor = gdkWindow ? gdk_display_get_monitor_at_window(display, gdkWindow)
++                            : gdk_display_get_primary_monitor(display);
++    }
++    if (!monitor) {
++        return -1;
++    }
++
++    GdkRectangle workarea{};
++    gdk_monitor_get_workarea(monitor, &workarea);
++
++    // Leave room for the toolbar the popover is attached to and for the popover's own decoration
++    return std::max<gint>(300, workarea.height - 160);
++}
++
+ };  // namespace
+ 
+ PageTypeSelectionPopover::PageTypeSelectionPopover(Control* control, Settings* settings, GtkApplicationWindow* win):
+@@ -242,7 +269,6 @@ GtkWidget* PageTypeSelectionPopover::createPopover() const {
+     std::string prefixedOrientationActionName = std::string(G_ACTION_NAMESPACE) + ORIENTATION_SELECTION_ACTION_NAME;
+ 
+     GtkBox* box = GTK_BOX(gtk_box_new(GTK_ORIENTATION_VERTICAL, 0));
+-    gtk_popover_set_child(GTK_POPOVER(popover), GTK_WIDGET(box));
+ 
+     GtkWidget* previewGrid = createPreviewGrid(types->getPageTypes(), prefixedPageTypeActionName);
+     gtk_widget_set_margin_bottom(previewGrid, 5);
+@@ -401,7 +427,25 @@ GtkWidget* PageTypeSelectionPopover::createPopover() const {
+     gtk_widget_set_margin_bottom(applyToAllPagesButton, 10);
+     gtk_box_append(box, applyToAllPagesButton);
+ 
+-    gtk_widget_show_all(GTK_WIDGET(box));
++    // Put the content in a scrolled window so that it fits on small screens. The maximum content
++    // height is updated every time the popover is shown, in case the window moved to another monitor.
++    GtkWidget* scrolledWindow = gtk_scrolled_window_new();
++#if GTK_MAJOR_VERSION == 3
++    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scrolledWindow), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
++#endif
++    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(scrolledWindow), true);
++    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scrolledWindow), GTK_WIDGET(box));
++    gtk_popover_set_child(GTK_POPOVER(popover), scrolledWindow);
++
++    g_signal_connect_object(popover, "show",
++                            G_CALLBACK(+[](GtkWidget* widget, gpointer scrolled) {
++                                gtk_scrolled_window_set_max_content_height(
++                                        GTK_SCROLLED_WINDOW(scrolled),
++                                        getMaxPopoverContentHeight(GTK_POPOVER(widget)));
++                            }),
++                            scrolledWindow, GConnectFlags(0));
++
++    gtk_widget_show_all(scrolledWindow);
+ 
+     return popover;
+ }
