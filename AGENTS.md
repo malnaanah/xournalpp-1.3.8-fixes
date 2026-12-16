@@ -9,7 +9,6 @@ Produce small, reviewable patches that fix a specific bug without changing
 unrelated behavior. Every patch must be reproducible and documented.
 
 ## Layout
-- `patch-backup/`: patche backup
 - `patches/`: one patch per fix, named `<app>-<short-slug>.patch`
 - `notes/`: one note per fix: root cause, upstream version, verification steps
 - `packages/`: built `.deb` and `.AppImage` artifacts (not committed)
@@ -37,7 +36,8 @@ scratch space for producing a diff.
 - Do not install the packages, since sudo permission is needed; the user
   installs the built packages.
 - Do not test the actual app; the user tests it manually after installation.
-- If any change is made to a patch, make a versioned backup of it in `patch-backup` directory.
+- If any change is made to a patch, keep a versioned copy of the previous
+  version until the change has been verified.
 
 ## Workflow
 

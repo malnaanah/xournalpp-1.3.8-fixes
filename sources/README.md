@@ -1,6 +1,6 @@
 # Upstream sources
 
-`sources/xournalpp` is a pristine checkout of Xournal++ **v1.3.8**:
+`sources/xournalpp-1.3.8` is a pristine checkout of Xournal++ **v1.3.8**:
 
 - Repository: https://github.com/xournalpp/xournalpp
 - Tag: `v1.3.8`
