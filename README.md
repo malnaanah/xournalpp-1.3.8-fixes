@@ -49,12 +49,13 @@ sudo apt install build-essential cmake debhelper help2man git \
     libgtk-3-dev libpoppler-glib-dev libxml2-dev portaudio19-dev \
     libsndfile1-dev liblua5.3-dev libzip-dev librsvg2-dev \
     libgtksourceview-4-dev libqpdf-dev
-bash build.sh
+bash build-deb.sh
+bash build-appimage.sh
 ```
 
-`build.sh` creates `build/src` from `sources/xournalpp-1.3.8`, applies every patch
-in lexical order, builds the Debian package into `packages/`, and then packages
-the same files as an AppImage.
+`build-deb.sh` creates `build/src` from `sources/xournalpp-1.3.8`, applies every
+patch in lexical order and builds the Debian package into `packages/`.
+`build-appimage.sh` then packages the installed files as an AppImage.
 
 The build was performed on Ubuntu 22.04 (jammy), amd64.
 
