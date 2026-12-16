@@ -7,14 +7,14 @@ as separate patches in [`patches`](patches).
 
 ## Fixes
 
-| Patch | Note | What it does |
-| --- | --- | --- |
-| `xournalpp-about-with-fixes.patch` | [`notes/xournalpp-about-with-fixes.md`](notes/xournalpp-about-with-fixes.md) | Shows `1.3.8 (with fixes)` in Help -> About. |
-| `xournalpp-esc-exits-fullscreen.patch` | [`notes/xournalpp-esc-exits-fullscreen.md`](notes/xournalpp-esc-exits-fullscreen.md) | Escape leaves fullscreen mode when the focused widget does not use the key. |
-| `xournalpp-insert-page-popover-fit.patch` | [`notes/xournalpp-insert-page-popover-fit.md`](notes/xournalpp-insert-page-popover-fit.md) | Keeps the insert-page popover inside the screen on small displays. |
+| Patch | What it does |
+| --- | --- |
+| `xournalpp-about-with-fixes.patch` | Shows `1.3.8 (with fixes)` in Help -> About. |
+| `xournalpp-esc-exits-fullscreen.patch` | Escape leaves fullscreen mode when the focused widget does not use the key. |
+| `xournalpp-insert-page-popover-fit.patch` | Keeps the insert-page popover inside the screen on small displays. |
 
-Each note records the upstream base version, the root cause, the change and
-manual verification steps.
+[`Info.txt`](Info.txt) records the upstream base version, the root cause of
+each problem, the change and the manual verification steps.
 
 ## Packages
 

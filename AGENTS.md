@@ -10,7 +10,7 @@ unrelated behavior. Every patch must be reproducible and documented.
 
 ## Layout
 - `patches/`: one patch per fix, named `<app>-<short-slug>.patch`
-- `notes/`: one note per fix: root cause, upstream version, verification steps
+- `Info.txt`: documents every patch (root cause, upstream version, verification)
 - `packages/`: built `.deb` and `.AppImage` artifacts (not committed)
 - `scripts/`: build scripts used by `build.sh`
 - `sources/`: pristine upstream checkouts used to build and test patches
@@ -46,7 +46,7 @@ scratch space for producing a diff.
 3. Apply the minimal fix.
 4. Build and run the relevant tests or a manual verification.
 5. Generate the diff with `git diff --binary` (or `diff -u`) into `patches/`.
-6. Write the note in `notes/` with root cause, base version, and how to verify.
+6. Update `Info.txt` with root cause, base version, and how to verify.
 
 ## Verification (required before reporting done)
 
