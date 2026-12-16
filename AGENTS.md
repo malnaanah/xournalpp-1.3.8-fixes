@@ -12,7 +12,7 @@ unrelated behavior. Every patch must be reproducible and documented.
 - `patches/`: one patch per fix, named `<app>-<short-slug>.patch`
 - `Info.txt`: documents every patch (root cause, upstream version, verification)
 - `packages/`: built `.deb` and `.AppImage` artifacts (not committed)
-- `scripts/`: build scripts used by `build.sh`
+- `build-deb.sh`, `build-appimage.sh`: build scripts used by `build.sh`
 - `sources/`: pristine upstream checkouts used to build and test patches
 
 Never edit files under `sources/` as the deliverable. Changes there are only a

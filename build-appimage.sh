@@ -2,7 +2,7 @@
 # Package the built Debian package as an AppImage.
 set -e
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")" && pwd)
 BUILD="$ROOT/build"
 APPDIR="$BUILD/appimage/AppDir"
 TOOLS="$BUILD/appimage-tools"
@@ -11,7 +11,7 @@ OUT="xournalpp-$VERSION-x86_64.AppImage"
 
 DEB=$(ls -t "$ROOT"/packages/xournalpp_1.3.8-*.deb 2>/dev/null | grep -v dbgsym | head -n 1 || true)
 if [ -z "$DEB" ]; then
-    echo "No xournalpp Debian package found in packages/; run scripts/build-deb.sh first." >&2
+    echo "No xournalpp Debian package found in packages/; run build-deb.sh first." >&2
     exit 1
 fi
 

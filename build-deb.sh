@@ -4,7 +4,7 @@
 # Build-Depends listed in sources/xournalpp-1.3.8/debian/control.
 set -e
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")" && pwd)
 BUILD="$ROOT/build"
 SRC="$BUILD/src"
 VERSION=1.3.8-4
